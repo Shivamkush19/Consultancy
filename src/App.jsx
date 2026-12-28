@@ -296,7 +296,7 @@ export default function App() {
 
       <footer>
         <button className="footer-bulk" onClick={() => setSheet('bulk')}>📦 Bulk Order</button>
-        <p>{BRAND.name} · कठफोरी, फिरोजाबाद · Call: <a href={`tel:${CALL_NUMBER}`}>{CALL_NUMBER}</a></p>
+        <p>{BRAND.name} · करहल, मैनपुरी · Call: <a href={`tel:${CALL_NUMBER}`}>{CALL_NUMBER}</a></p>
         <p className="fine">दवाई का dose label के हिसाब से ही इस्तेमाल करें।</p>
         <p className="copyright">© {new Date().getFullYear()} {BRAND.name}. All rights reserved.</p>
       </footer>

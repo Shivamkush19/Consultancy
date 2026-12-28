@@ -1,0 +1,214 @@
+[
+ {
+  "name": "BASF Lihocin Chlormequat Chloride",
+  "hindi": "BASF लिहोसिन",
+  "cat": "फसल सुरक्षा / दवाई",
+  "img": "/images/products/lihocin.jpg",
+  "packs": [
+   {
+    "pack": "1 litre",
+    "price": 1100
+   }
+  ]
+ },
+ {
+  "name": "Hymatic Battery Sprayer 12V 8AH",
+  "hindi": "हाइमैटिक बैटरी स्प्रे मशीन 12V 8AH",
+  "cat": "स्प्रे मशीन और औज़ार",
+  "img": "/images/products/hymatic-blue.jpg",
+  "packs": [
+   {
+    "pack": "12V 8Ah",
+    "price": 1799
+   },
+   {
+    "pack": "12V 12Ah",
+    "price": 2199
+   }
+  ]
+ },
+ {
+  "name": "Indofil M-45 Mancozeb 75% WP",
+  "hindi": "इंडोफिल M-45 मैंकोज़ेब",
+  "cat": "फसल सुरक्षा / दवाई",
+  "img": "/images/products/indofil.jpg",
+  "packs": [
+   {
+    "pack": "1 kg",
+    "price": 449
+   }
+  ]
+ },
+ {
+  "name": "Uthane M-45 Mancozeb",
+  "hindi": "यूथेन M-45 मैंकोज़ेब",
+  "cat": "फसल सुरक्षा / दवाई",
+  "img": "/images/products/uthane.jpg",
+  "packs": [
+   {
+    "pack": "1 kg",
+    "price": 449
+   }
+  ]
+ },
+ {
+  "name": "UPL SAAF Carbendazim + Mancozeb",
+  "hindi": "UPL साफ",
+  "cat": "फसल सुरक्षा / दवाई",
+  "img": "/images/products/saaf.jpg",
+  "packs": [
+   {
+    "pack": "1 kg",
+    "price": 649
+   }
+  ]
+ },
+ {
+  "name": "Bayer Antracol Propineb 70% WP",
+  "hindi": "बायर एंट्राकोल",
+  "cat": "फसल सुरक्षा / दवाई",
+  "img": "/images/products/antracol.jpg",
+  "packs": [
+   {
+    "pack": "1 kg",
+    "price": 729
+   }
+  ]
+ },
+ {
+  "name": "PI Biovita Liquid Biostimulant",
+  "hindi": "PI बायोविटा (तरल)",
+  "cat": "खाद / उर्वरक",
+  "img": "/images/products/biovita-x-liquid.jpg",
+  "packs": [
+   {
+    "pack": "500 ml",
+    "price": 350
+   },
+   {
+    "pack": "1 L",
+    "price": 629
+   }
+  ]
+ },
+ {
+  "name": "PI Biovita X Granules",
+  "hindi": "PI बायोविटा X दानेदार",
+  "cat": "खाद / उर्वरक",
+  "img": "/images/products/biovita-x-granules.jpg",
+  "packs": [
+   {
+    "pack": "4 kg",
+    "price": 450
+   }
+  ]
+ },
+ {
+  "name": "UPL Total Herbicide",
+  "hindi": "UPL टोटल खरपतवार नाशक",
+  "cat": "फसल सुरक्षा / दवाई",
+  "img": "/images/products/upl-total-herbicide.jpg",
+  "packs": [
+   {
+    "pack": "500 g",
+    "price": 479
+   }
+  ]
+ },
+ {
+  "name": "FMC Coragen Chlorantraniliprole",
+  "hindi": "FMC कोराजन",
+  "cat": "फसल सुरक्षा / दवाई",
+  "img": "/images/products/coragen.jpg",
+  "packs": [
+   {
+    "pack": "30 ml",
+    "price": 300
+   },
+   {
+    "pack": "60 ml",
+    "price": 500
+   }
+  ]
+ },
+ {
+  "name": "Indogulf Apache Humic Fulvic Granules",
+  "hindi": "अपाचे ह्यूमिक फुलविक",
+  "cat": "खाद / उर्वरक",
+  "img": "/images/products/apache-humic.jpg",
+  "packs": [
+   {
+    "pack": "1 kg",
+    "price": 699
+   }
+  ]
+ },
+ {
+  "name": "Aries FertiMAX HD NPK 00:52:34",
+  "hindi": "एरीज फर्टीमैक्स HD NPK 00:52:34",
+  "cat": "खाद / उर्वरक",
+  "img": "/images/products/aries-fertimax-hd-npk-005234.jpg",
+  "packs": [
+   {
+    "pack": "400 g",
+    "price": 450
+   }
+  ]
+ },
+ {
+  "name": "Aries FertiMAX HD NPK 00:00:50",
+  "hindi": "एरीज फर्टीमैक्स HD NPK 00:00:50",
+  "cat": "खाद / उर्वरक",
+  "img": "/images/products/aries-fertimax-hd-npk-000050.jpg",
+  "packs": [
+   {
+    "pack": "400 g",
+    "price": 350
+   }
+  ]
+ },
+ {
+  "name": "Samras",
+  "hindi": "समरस",
+  "cat": "खाद / उर्वरक",
+  "img": "/images/products/samras-multiplex.jpg",
+  "packs": [
+   {
+    "pack": "250 ml",
+    "price": 160
+   },
+   {
+    "pack": "500 ml",
+    "price": 300
+   },
+   {
+    "pack": "1 L",
+    "price": 500
+   }
+  ]
+ },
+ {
+  "name": "Krishaj EKKA Acetamiprid 20% SP",
+  "hindi": "कृषाज EKKA एसिटामिप्रिड 20% SP",
+  "cat": "फसल सुरक्षा / दवाई",
+  "img": "/images/products/krishaj-ekka-acetamiprid.jpg",
+  "packs": [
+   {
+    "pack": "100 g",
+    "price": 170
+   }
+  ]
+ },
+ {
+  "name": "Alok Seeds Coriander Multicut AS-4",
+  "hindi": "आलोक सीड्स धनिया मल्टीकट AS-4",
+  "cat": "सब्जी बीज",
+  "img": "/images/products/alok-coriander-multicut-as4.jpg",
+  "packs": [
+   {
+    "pack": "500 g",
+    "price": 180
+   }
+  ]
+ }
+]

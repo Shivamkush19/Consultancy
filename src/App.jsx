@@ -175,7 +175,6 @@ export default function App() {
           </div>
         </div>
         <div className="head-actions">
-          <button className="head-btn" onClick={() => setSheet('bulk')}>Bulk Order</button>
           <button className="head-btn" onClick={() => setSheet('login')}>
             {user ? `👤 ${user.name.split(' ')[0]}` : 'Login'}
           </button>

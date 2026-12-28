@@ -10,6 +10,14 @@ const inr = (n) => '₹' + n.toLocaleString('en-IN');
 const waLink = (text) => `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
 
 // Category tiles (Blinkit style) — product ki cat se match
+// Shop by Crop (Gramiti style) — fasal ke hisab se product
+const CROPS = [
+  { label: '🥔 आलू', match: ['Lihocin', 'M-45', 'SAAF', 'Antracol', 'Biovita', 'Coragen', 'EKKA', 'Samras', 'Apache', 'FertiMAX'] },
+  { label: '🌼 सरसों', match: ['Biovita', 'Samras', 'EKKA', 'Coragen', 'Apache', 'FertiMAX'] },
+  { label: '🌾 गेहूं', match: ['Total', 'Biovita', 'Samras', 'Apache', 'FertiMAX'] },
+  { label: '🥦 सब्जी', match: ['Coragen', 'EKKA', 'Antracol', 'SAAF', 'M-45', 'Biovita', 'Samras', 'Coriander'] },
+];
+
 const TILES = [
   { label: 'सभी', icon: '🛒' },
   { label: 'फसल सुरक्षा / दवाई', icon: '🌿' },
@@ -34,6 +42,7 @@ export default function App() {
   const [loginForm, setLoginForm] = useState({ name: '', mobile: '', village: '' });
   const [search, setSearch] = useState('');
   const [cat, setCat] = useState('सभी');
+  const [crop, setCrop] = useState('');
   const [toast, setToast] = useState('');
   const [chatMsgs, setChatMsgs] = useState([
     { from: 'bot', text: 'Namaste kisan bhai! Main aapka sahayak hu. Fasal ki bimari, dawai ya order — kuch bhi puchho.' },
@@ -156,10 +165,14 @@ export default function App() {
 
   const shown = useMemo(() => {
     let list = cat === 'सभी' ? products : products.filter((p) => p.cat === cat);
+    if (crop) {
+      const c = CROPS.find((x) => x.label === crop);
+      if (c) list = list.filter((p) => c.match.some((m) => p.name.includes(m)));
+    }
     const q = search.trim().toLowerCase();
     if (q) list = list.filter((p) => p.name.toLowerCase().includes(q) || p.hindi.includes(search.trim()));
     return list;
-  }, [cat, search]);
+  }, [cat, crop, search]);
 
   const tiles = TILES.filter((t) => t.label === 'सभी' || products.some((p) => p.cat === t.label));
 
@@ -196,8 +209,12 @@ export default function App() {
 
       {/* Hero + area check */}
       <section className="hero">
-        <h1>बीज, खाद, दवाई — फटाफट खेत तक</h1>
-        <p>{DELIVERY_NOTE} · Minimum {inr(MIN_ORDER)} · COD</p>
+        <div className="hero-text">
+          <p className="hero-kicker">🌿 करहल के किसानों के लिए</p>
+          <h1>हर फसल की सुरक्षा,<br />बेहतर पैदावार का भरोसा</h1>
+          <p className="hero-sub">बीज, खाद, दवाई — फटाफट खेत तक</p>
+          <p>{DELIVERY_NOTE} · Minimum {inr(MIN_ORDER)} · COD</p>
+        </div>
         <p className="free-delivery">🚚 {inr(FREE_DELIVERY_ABOVE)} se upar order par <b>FREE Delivery!</b></p>
         {area === '' && (
           <div className="area-box">
@@ -233,7 +250,18 @@ export default function App() {
 
       {area !== 'out' && (
         <>
+          {/* Shop by Crop */}
+          <p className="section-kicker">अपनी फसल के लिए सही हल चुनो</p>
+          <h2 className="section-title big">🌾 फसल के हिसाब से खरीदो</h2>
+          <nav className="crop-row">
+            {CROPS.map((c) => (
+              <button key={c.label} className={crop === c.label ? 'crop-chip active' : 'crop-chip'}
+                onClick={() => setCrop(crop === c.label ? '' : c.label)}>{c.label}</button>
+            ))}
+          </nav>
+
           {/* Category tiles */}
+          <p className="section-kicker">Category के हिसाब से</p>
           <nav className="tiles">
             {tiles.map((t) => (
               <button key={t.label} className={cat === t.label ? 'tile active' : 'tile'} onClick={() => setCat(t.label)}>
@@ -243,7 +271,8 @@ export default function App() {
             ))}
           </nav>
 
-          <h2 className="section-title">{cat === 'सभी' ? 'आज उपलब्ध product' : cat}</h2>
+          <p className="section-kicker">आज के सबसे अच्छे दाम</p>
+          <h2 className="section-title big">{crop ? `${crop} के लिए product` : cat === 'सभी' ? 'आज उपलब्ध product' : cat}</h2>
           {shown.length === 0 && <p className="empty">Ye product nahi mila — WhatsApp par puchh lo, dukaan par ho sakta hai.</p>}
           <main className="grid">
             {shown.map((p) => {
@@ -252,7 +281,7 @@ export default function App() {
               const qty = qtyInCart(p);
               return (
                 <article className="card" key={p.name}>
-                  <img src={p.img} alt={p.name} loading="lazy" />
+                  <div className="card-img"><img src={p.img} alt={p.name} loading="lazy" /></div>
                   <h3>{p.hindi}</h3>
                   <p className="en-name">{p.name}</p>
                   {p.packs.length > 1 && (

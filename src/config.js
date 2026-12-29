@@ -4,7 +4,7 @@
 // ============================================================
 
 export const BRAND = {
-  name: 'Kisan Store', // TODO: final naam Atul pakka karega
+  name: 'Khetibala', // Atul ne 29 Dec 2026 ko pakka kiya
   tagline: 'बीज, खाद, दवाई — फटाफट खेत तक',
 };
 

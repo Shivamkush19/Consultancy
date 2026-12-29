@@ -181,7 +181,7 @@ export default function App() {
       {/* Header — Blinkit style */}
       <header className="topbar">
         <div className="brand">
-          <div className="logo-mark">🌱</div>
+          <img className="logo-mark" src="/images/logo-mark.jpg" alt="Khetibala logo" />
           <div>
             <div className="brand-name">{BRAND.name}</div>
             <div className="brand-tag">{area === 'in' ? '📍 Delivery उपलब्ध' : BRAND.tagline}</div>
@@ -325,6 +325,7 @@ export default function App() {
 
       <footer>
         <button className="footer-bulk" onClick={() => setSheet('bulk')}>📦 Bulk Order</button>
+        <img className="footer-logo" src="/images/logo.jpg" alt="Khetibala" />
         <p>{BRAND.name} · करहल, मैनपुरी · Call: <a href={`tel:${CALL_NUMBER}`}>{CALL_NUMBER}</a></p>
         <p className="fine">दवाई का dose label के हिसाब से ही इस्तेमाल करें।</p>
         <p className="copyright">© {new Date().getFullYear()} {BRAND.name}. All rights reserved.</p>

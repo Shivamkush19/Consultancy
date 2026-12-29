@@ -186,3 +186,40 @@ footer a { color: #166534; font-weight: 700; }
 .crop-chip.active { background: #14532d; color: #fff; border-color: #14532d; }
 
 .footer-logo { width: 190px; max-width: 60vw; border-radius: 14px; margin: 6px auto 12px; display: block; }
+
+/* Khetibala Manager (admin) */
+.admin { max-width: 760px; margin: 0 auto; padding-bottom: 60px; }
+.admin-lock { max-width: 340px; margin: 60px auto; text-align: center; display: grid; gap: 12px; padding: 0 16px; }
+.admin-logo { width: 170px; margin: 0 auto; border-radius: 16px; }
+.admin-head { display: flex; justify-content: space-between; align-items: center; background: #14532d; color: #fff; padding: 10px 14px; }
+.admin-head .head-btn { text-decoration: none; }
+.admin-tabs { display: flex; gap: 8px; overflow-x: auto; padding: 14px; scrollbar-width: none; }
+.admin-tab { border: 2px solid #d9c9a3; background: #fffdf6; color: #14532d; border-radius: 999px; padding: 9px 16px; font-weight: 800; font-size: 14px; white-space: nowrap; cursor: pointer; }
+.admin-tab.active { background: #14532d; color: #fff; border-color: #14532d; }
+.admin-body { padding: 0 14px; }
+.admin-body h2 { font-size: 18px; margin-bottom: 12px; color: #14532d; }
+.stat-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-bottom: 16px; }
+.stat { background: #fff; border-radius: 14px; padding: 18px 14px; text-align: center; box-shadow: 0 1px 4px rgba(20,83,45,.08); }
+.stat span { display: block; font-size: 26px; font-weight: 800; color: #14532d; }
+.stat label { font-size: 13px; color: #64748b; font-weight: 600; }
+.admin-order { display: flex; align-items: center; gap: 10px; background: #fff; border-radius: 12px; padding: 12px; margin-bottom: 9px; box-shadow: 0 1px 4px rgba(20,83,45,.07); }
+.admin-thumb { width: 44px; height: 44px; object-fit: cover; border-radius: 8px; background: #f3ead2; }
+.done-badge { color: #16a34a; font-weight: 800; font-size: 13.5px; white-space: nowrap; }
+.stock-btn { border: 0; border-radius: 10px; padding: 9px 14px; font-weight: 800; cursor: pointer; white-space: nowrap; }
+.stock-btn.in { background: #dcfce7; color: #15803d; }
+.stock-btn.out { background: #fee2e2; color: #dc2626; }
+
+/* Dashboard graph */
+.panel { background: #fff; border-radius: 16px; padding: 16px 14px 10px; margin-bottom: 14px; box-shadow: 0 1px 4px rgba(20,83,45,.08); }
+.panel h3 { font-size: 15.5px; color: #14532d; margin-bottom: 12px; }
+.chart { display: flex; align-items: flex-end; gap: 6px; height: 170px; }
+.chart-col { flex: 1; display: flex; flex-direction: column; align-items: center; height: 100%; min-width: 0; }
+.chart-val { font-size: 10.5px; font-weight: 700; color: #14532d; height: 16px; white-space: nowrap; }
+.chart-bar-wrap { flex: 1; width: 100%; display: flex; align-items: flex-end; justify-content: center; }
+.chart-bar { width: 70%; max-width: 44px; border-radius: 7px 7px 0 0; min-height: 0; transition: height .4s; }
+.chart-label { font-size: 11.5px; color: #64748b; font-weight: 700; padding-top: 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+.donut-wrap { display: flex; align-items: center; gap: 20px; padding-bottom: 8px; }
+.donut { width: 130px; height: 130px; border-radius: 50%; display: grid; place-items: center; flex-shrink: 0; }
+.donut-hole { width: 82px; height: 82px; background: #fff; border-radius: 50%; display: grid; place-items: center; font-weight: 800; color: #14532d; font-size: 15px; }
+.donut-legend { display: grid; gap: 8px; font-size: 14.5px; }
+.donut-legend .dot { display: inline-block; width: 12px; height: 12px; border-radius: 50%; margin-right: 8px; }

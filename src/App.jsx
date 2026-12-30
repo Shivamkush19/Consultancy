@@ -12,11 +12,27 @@ const waLink = (text) => `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURICompo
 // Category tiles (Blinkit style) — product ki cat se match
 // Shop by Crop (Gramiti style) — fasal ke hisab se product
 const CROPS = [
-  { label: '🥔 आलू', match: ['Lihocin', 'M-45', 'SAAF', 'Antracol', 'Biovita', 'Coragen', 'EKKA', 'Samras', 'Apache', 'FertiMAX'] },
-  { label: '🌼 सरसों', match: ['Biovita', 'Samras', 'EKKA', 'Coragen', 'Apache', 'FertiMAX'] },
-  { label: '🌾 गेहूं', match: ['Total', 'Biovita', 'Samras', 'Apache', 'FertiMAX'] },
-  { label: '🥦 सब्जी', match: ['Coragen', 'EKKA', 'Antracol', 'SAAF', 'M-45', 'Biovita', 'Samras', 'Coriander'] },
+  { label: '🥔 आलू', match: ['Lihocin', 'M-45', 'SAAF', 'Antracol', 'Biovita', 'Coragen', 'EKKA', 'Samras', 'Apache', 'FertiMAX', 'Carbendazim', 'Bavistin', 'Blue Copper', 'Bhagam'] },
+  { label: '🌼 सरसों', match: ['Biovita', 'Samras', 'EKKA', 'Coragen', 'Apache', 'FertiMAX', 'Bhagam'] },
+  { label: '🌾 गेहूं', match: ['Total', 'Biovita', 'Samras', 'Apache', 'FertiMAX', 'Carbendazim', 'Bavistin', 'Bhagam'] },
+  { label: '🥦 सब्जी', match: ['Coragen', 'EKKA', 'Antracol', 'SAAF', 'M-45', 'Biovita', 'Samras', 'Coriander', 'Carbendazim', 'Bavistin', 'Blue Copper', 'Bhagam'] },
 ];
+
+// Search ke aam shabd — kisan jaise likhta hai waise mile
+const SEARCH_WORDS = {
+  dawai: 'फसल सुरक्षा', dava: 'फसल सुरक्षा', fungicide: 'फसल सुरक्षा',
+  khaad: 'खाद', khad: 'खाद', fertilizer: 'खाद', npk: 'FertiMAX',
+  spray: 'स्प्रे मशीन', machine: 'स्प्रे मशीन', pump: 'स्प्रे मशीन',
+  beej: 'बीज', seed: 'बीज', dhaniya: 'Coriander', suar: 'Bhagam', jangli: 'Bhagam',
+};
+
+// Product ki kaam ki baat — dose hamesha label se, yahan sirf pehchan
+function productUse(p) {
+  if (p.cat === 'स्प्रे मशीन और औज़ार') return 'खेत में दवाई छिड़कने की मशीन। चलाने और देखभाल की जानकारी WhatsApp पर मिल जाएगी।';
+  if (p.cat === 'सब्जी बीज') return 'सब्जी का बीज। बुवाई का समय और तरीका WhatsApp पर पूछ लो।';
+  if (p.cat === 'खाद / उर्वरक') return 'फसल की बढ़वार और ताकत के लिए। कितना और कब डालना है, फसल देखकर WhatsApp पर सलाह लो।';
+  return 'फसल सुरक्षा की दवाई। कौन सी बीमारी/कीड़े पर और कितना dose — पत्ता की photo WhatsApp पर भेजो, सही सलाह मिलेगी। Dose हमेशा label के हिसाब से रखो।';
+}
 
 const TILES = [
   { label: 'सभी', icon: '🛒' },
@@ -27,11 +43,14 @@ const TILES = [
 ];
 
 export default function App() {
-  const [area, setArea] = useState(''); // '', 'in', 'out'
+  const [area, setArea] = useState(() => localStorage.getItem('kb-area') || ''); // '', 'in', 'out'
   const [areaInput, setAreaInput] = useState('');
   const [waitMobile, setWaitMobile] = useState('');
   const [waitDone, setWaitDone] = useState(false);
-  const [cart, setCart] = useState({});
+  const [cart, setCart] = useState(() => { try { return JSON.parse(localStorage.getItem('kb-cart') || '{}'); } catch { return {}; } });
+  const [detail, setDetail] = useState(null); // product detail sheet
+  const [sort, setSort] = useState('season'); // season | low | high | name
+  const [wish, setWish] = useState(() => { try { return JSON.parse(localStorage.getItem('kb-wish') || '[]'); } catch { return []; } });
   const [packSel, setPackSel] = useState({});
   const [sheet, setSheet] = useState(''); // '', 'cart', 'bulk', 'login', 'chat'
   const [cust, setCust] = useState({ name: '', mobile: '', village: '' });
@@ -63,6 +82,10 @@ export default function App() {
   }, [user]);
 
   useEffect(() => { chatEndRef.current?.scrollIntoView({ behavior: 'smooth' }); }, [chatMsgs, sheet]);
+  useEffect(() => { localStorage.setItem('kb-cart', JSON.stringify(cart)); }, [cart]);
+  useEffect(() => { if (area) localStorage.setItem('kb-area', area); }, [area]);
+  useEffect(() => { localStorage.setItem('kb-wish', JSON.stringify(wish)); }, [wish]);
+  const toggleWish = (name) => setWish((w) => w.includes(name) ? w.filter((x) => x !== name) : [...w, name]);
 
   function checkArea() {
     const v = areaInput.trim().toLowerCase();
@@ -170,9 +193,16 @@ export default function App() {
       if (c) list = list.filter((p) => c.match.some((m) => p.name.includes(m)));
     }
     const q = search.trim().toLowerCase();
-    if (q) list = list.filter((p) => p.name.toLowerCase().includes(q) || p.hindi.includes(search.trim()));
+    if (q) {
+      const mapped = SEARCH_WORDS[q] || q;
+      list = list.filter((p) => p.name.toLowerCase().includes(q) || p.hindi.includes(search.trim())
+        || p.cat.includes(mapped) || p.name.includes(mapped));
+    }
+    if (sort === 'low') list = [...list].sort((a, b) => a.packs[0].price - b.packs[0].price);
+    if (sort === 'high') list = [...list].sort((a, b) => b.packs[0].price - a.packs[0].price);
+    if (sort === 'name') list = [...list].sort((a, b) => a.hindi.localeCompare(b.hindi, 'hi'));
     return list;
-  }, [cat, crop, search]);
+  }, [cat, crop, search, sort]);
 
   const tiles = TILES.filter((t) => t.label === 'सभी' || products.some((p) => p.cat === t.label));
 
@@ -248,6 +278,11 @@ export default function App() {
         )}
       </section>
 
+      <section className="trust-strip">
+        <span>✅ असली pack</span><span>💵 COD — पैसा delivery पर</span>
+        <span>🚚 {inr(FREE_DELIVERY_ABOVE)}+ FREE delivery</span><span>🍃 Photo पर मुफ्त सलाह</span>
+      </section>
+
       {area !== 'out' && (
         <>
           {/* Shop by Crop */}
@@ -272,7 +307,15 @@ export default function App() {
           </nav>
 
           <p className="section-kicker">आज के सबसे अच्छे दाम</p>
-          <h2 className="section-title big">{crop ? `${crop} के लिए product` : cat === 'सभी' ? 'आज उपलब्ध product' : cat}</h2>
+          <div className="title-row">
+            <h2 className="section-title big">{crop ? `${crop} के लिए product` : cat === 'सभी' ? 'आज उपलब्ध product' : cat}</h2>
+            <select className="sort-sel" value={sort} onChange={(e) => setSort(e.target.value)}>
+              <option value="season">Season ke hisaab se</option>
+              <option value="low">Rate: kam se zyada</option>
+              <option value="high">Rate: zyada se kam</option>
+              <option value="name">Naam ke hisaab se</option>
+            </select>
+          </div>
           {shown.length === 0 && <p className="empty">Ye product nahi mila — WhatsApp par puchh lo, dukaan par ho sakta hai.</p>}
           <main className="grid">
             {shown.map((p) => {
@@ -281,8 +324,18 @@ export default function App() {
               const qty = qtyInCart(p);
               return (
                 <article className="card" key={p.name}>
-                  <div className="card-img"><img src={p.img} alt={p.name} loading="lazy" /></div>
-                  <h3>{p.hindi}</h3>
+                  <div className="card-img" onClick={() => setDetail(p)}>
+                    <img src={p.img} alt={p.name} loading="lazy" />
+                    <span className="card-cat">{p.cat.split(' /')[0]}</span>
+                    {pack.mrp && pack.mrp > pack.price && (
+                      <span className="off-badge">{Math.round((1 - pack.price / pack.mrp) * 100)}% OFF</span>
+                    )}
+                    <button className="wish-btn" aria-label="Pasand"
+                      onClick={(e) => { e.stopPropagation(); toggleWish(p.name); }}>
+                      {wish.includes(p.name) ? '❤️' : '🤍'}
+                    </button>
+                  </div>
+                  <h3 onClick={() => setDetail(p)}>{p.hindi}</h3>
                   <p className="en-name">{p.name}</p>
                   {p.packs.length > 1 && (
                     <div className="pack-row">
@@ -294,7 +347,9 @@ export default function App() {
                   )}
                   <div className="price-row">
                     <div>
-                      <div className="price">{inr(pack.price)}</div>
+                      <div className="price">{inr(pack.price)}
+                        {pack.mrp && pack.mrp > pack.price && <span className="mrp">{inr(pack.mrp)}</span>}
+                      </div>
                       <div className="pack-label">{pack.pack}</div>
                     </div>
                     {qty === 0 ? (
@@ -382,7 +437,10 @@ export default function App() {
                     <div className="bill-line"><span>Delivery</span>
                       <span>{deliveryFee === 0 ? <b className="free">FREE</b> : inr(deliveryFee)}</span></div>
                     {deliveryFee > 0 && (
-                      <p className="free-hint">🚚 {inr(FREE_DELIVERY_ABOVE - cartTotal)} ka aur dalo, delivery FREE ho jayegi!</p>
+                      <>
+                        <div className="free-bar"><div style={{ width: `${Math.min((cartTotal / FREE_DELIVERY_ABOVE) * 100, 100)}%` }} /></div>
+                        <p className="free-hint">🚚 {inr(FREE_DELIVERY_ABOVE - cartTotal)} ka aur dalo, delivery FREE ho jayegi!</p>
+                      </>
                     )}
                     <div className="bill-line total"><span>Total (COD)</span><span>{inr(grandTotal)}</span></div>
                   </div>
@@ -460,6 +518,52 @@ export default function App() {
           </div>
         </div>
       )}
+
+      {/* Product detail sheet */}
+      {detail && (
+        <div className="drawer-bg" onClick={() => setDetail(null)}>
+          <div className="drawer detail-drawer" onClick={(e) => e.stopPropagation()}>
+            <div className="drawer-head">
+              <h2>{detail.hindi}</h2>
+              <button className="link-btn" onClick={() => setDetail(null)}>✕ बंद करो</button>
+            </div>
+            <div className="detail-img"><img src={detail.img} alt={detail.name} /></div>
+            <p className="en-name">{detail.name} · {detail.cat}</p>
+            <p className="detail-use">{productUse(detail)}</p>
+            <div className="pack-row big">
+              {detail.packs.map((pk, i) => (
+                <button key={pk.pack} className={i === (packSel[detail.name] || 0) ? 'pack active' : 'pack'}
+                  onClick={() => setPackSel((s) => ({ ...s, [detail.name]: i }))}>
+                  {pk.pack} · {inr(pk.price)}
+                </button>
+              ))}
+            </div>
+            <div className="detail-actions">
+              <button className="wa-btn" onClick={() => { addToCart(detail); setDetail(null); }}>
+                Cart में डालो — {inr(detail.packs[packSel[detail.name] || 0].price)}
+              </button>
+              <a className="wa-btn outline" target="_blank" rel="noreferrer"
+                href={waLink(`Namaste, ${detail.hindi} ke baare mein salah chahiye. Meri fasal: `)}>
+                🍃 Salah ke liye WhatsApp
+              </a>
+              <button className="wa-btn outline" onClick={() => {
+                const text = `${detail.hindi} — ${detail.packs.map((pk) => `${pk.pack} ${inr(pk.price)}`).join(', ')} | Khetibala par order karo`;
+                if (navigator.share) navigator.share({ title: 'Khetibala', text });
+                else window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank');
+              }}>📤 Dost kisan ko bhejo</button>
+            </div>
+            <p className="fine">🚚 {DELIVERY_NOTE} · {inr(FREE_DELIVERY_ABOVE)} से ऊपर FREE delivery · COD उपलब्ध</p>
+          </div>
+        </div>
+      )}
+
+      {/* Neeche wala menu — phone ke liye */}
+      <nav className="bottom-nav">
+        <button onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}>🏠<span>Home</span></button>
+        <button onClick={() => document.querySelector('.search')?.focus()}>🔍<span>Search</span></button>
+        <button onClick={() => setSheet('cart')}>🛒<span>Cart{cartCount ? ` (${cartCount})` : ''}</span></button>
+        <a href={waLink('Namaste, mujhe order/salah chahiye.')} target="_blank" rel="noreferrer">💬<span>WhatsApp</span></a>
+      </nav>
 
       {toast && <div className="toast">{toast}</div>}
     </div>

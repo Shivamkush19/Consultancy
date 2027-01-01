@@ -211,7 +211,7 @@ export default function Admin() {
     };
     return (
       <div className="admin-lock">
-        <img src="/images/logo.jpg" alt="Khetibala" className="admin-logo" />
+        <img src="/images/khetibala-logo-website.jpg" alt="Khetibala" className="admin-logo" />
         <h1>Khetibala Manager</h1>
         <p>PIN dalo</p>
         <input type="password" inputMode="numeric" value={pin} onChange={(e) => setPin(e.target.value)}

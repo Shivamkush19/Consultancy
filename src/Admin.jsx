@@ -228,7 +228,7 @@ export default function Admin() {
     <div className="admin">
       <header className="admin-head">
         <div className="brand">
-          <img className="logo-mark" src="/images/logo-mark.jpg" alt="" />
+          <img className="logo-mark" src="/images/khetibala-logo-website.jpg" alt="" />
           <div>
             <div className="brand-name">{BRAND.name} Manager</div>
             <div className="brand-tag">
